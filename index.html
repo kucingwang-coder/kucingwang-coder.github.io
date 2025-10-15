@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WANG WEIZE untuk Jane BEATRIX — Belajar Hokkien</title>
+  <meta name="description" content="Belajar Hokkien untuk Jane Beatrix oleh Wang Weize. Dengan suara (Mandarin & Indonesia), flashcard, dan kamus mini." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--muted:#94a3b8;--text:#e5e7eb;--brand:#22c55e;--accent:#f59e0b;--shadow:0 10px 25px rgba(0,0,0,.35)}
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:
+      radial-gradient(1100px 520px at 10% -10%, rgba(34,197,94,.14), transparent 40%),
+      radial-gradient(780px 380px at 90% 10%, rgba(245,158,11,.14), transparent 40%), var(--bg);color:var(--text)}
+    header{position:sticky;top:0;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,.15);z-index:30}
+    .container{max-width:1100px;margin:auto;padding:0 16px}
+    .row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px} nav a:hover{background:rgba(148,163,184,.15)}
+    .brand{font-weight:800;display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    .hero{padding:56px 0 22px;text-align:center}
+    .pill{display:inline-block;background:rgba(34,197,94,.15);color:#bbf7d0;padding:6px 10px;border-radius:999px;font-size:12px}
+    h1{font-size:clamp(28px,3.4vw,42px);line-height:1.2;margin:12px 0}
+    .lead{color:var(--muted)}
+    .btn{background:linear-gradient(135deg,var(--brand),#16a34a);color:#000;border:none;padding:10px 16px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn.secondary{background:#1e293b;color:var(--text)}
+    section{padding:26px 0}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+    table{width:100%;border-collapse:collapse} th,td{padding:10px;text-align:left;border-bottom:1px dashed rgba(148,163,184,.2)} th{color:#cbd5e1;font-size:14px}
+    .play{background:#0b1220;border:1px solid rgba(148,163,184,.3);color:#cbd5e1;padding:6px 10px;border-radius:8px;cursor:pointer}
+    .toggle{position:relative;width:54px;height:30px;background:#0b1220;border:1px solid rgba(148,163,184,.3);border-radius:999px}
+    .toggle input{display:none}.toggle .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#16a34a);transition:.25s}
+    .toggle input:checked+.knob{left:27px;background:linear-gradient(135deg,#f59e0b,#f97316)}
+    .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;justify-content:center}
+    .chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;background:#0b1220;border:1px solid rgba(148,163,184,.25);color:#cbd5e1;padding:6px 10px;border-radius:999px;text-decoration:none}
+    .hint{font-size:12px;color:#9ca3af}
+    footer{text-align:center;padding:18px 0;color:var(--muted);border-top:1px solid rgba(148,163,184,.15)}
+    .kv{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px;color:#cbd5e1}
+    .kv b{color:#fff}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container row">
+    <div class="brand"><span class="dot"></span> WANG WEIZE</div>
+    <nav class="row" aria-label="Navigasi">
+      <a href="#beranda">Beranda</a>
+      <a href="#frasa">Frasa</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#kamus">Kamus</a>
+      <label class="toggle" title="Suara ON/OFF">
+        <input id="ttsToggle" type="checkbox"><span class="knob"></span>
+      </label>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="beranda" class="hero">
+    <span class="pill">WANG WEIZE untuk JANE BEATRIX</span>
+    <h1>Halo, Jane 💚<br>Yuk belajar Hokkien dengan cara cepat & fun!</h1>
+    <p class="lead">Frasa harian + tombol suara, flashcard, dan kamus mini Hokkien–Mandarin–Indonesia.</p>
+    <div class="social">
+      <a class="chip" href="https://www.tiktok.com/@wangweize10" target="_blank" rel="noopener">🎵 TikTok: <strong>@wangweize10</strong></a>
+      <a class="chip" href="https://www.instagram.com/wang_weize62" target="_blank" rel="noopener">📸 Instagram: <strong>@wang_weize62</strong></a>
+    </div>
+    <div style="margin-top:14px"><button class="btn" onclick="document.querySelector('#frasa').scrollIntoView({behavior:'smooth'})">Mulai Belajar 🔰</button></div>
+    <p class="hint" style="margin-top:8px">Nyalakan toggle suara di kanan atas untuk mengaktifkan TTS 🔊</p>
+    <div class="kv" id="voiceInfo"><span>Memuat daftar suara…</span></div>
+  </section>
+
+  <section id="frasa">
+    <div class="card">
+      <h3>Frasa Dasar</h3>
+      <p class="hint">Tombol 🔊 akan membaca <b>Mandarin</b> atau <b>Indonesia</b>. (Nama suara ditampilkan di atas.)</p>
+      <table id="frasaTable">
+        <thead><tr><th>Hokkien</th><th>Mandarin</th><th>Indonesia</th><th>Dengarkan</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="latihan">
+    <div class="card">
+      <h3>Flashcard ⚡</h3>
+      <div id="flashcard" style="padding:36px;text-align:center;border-radius:10px;background:#0b1220">Klik Acak untuk mulai</div>
+      <div style="margin-top:10px;text-align:center;">
+        <button class="btn" id="btnShuffle">Acak 🔄</button>
+        <button class="btn secondary" id="btnReveal">Tampilkan Arti 👀</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kamus">
+    <div class="card">
+      <h3>Kamus Mini 🔎</h3>
+      <input id="search" placeholder="Cari kata Hokkien / Mandarin / Indonesia..." style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:none;background:#0b1220;color:#fff">
+      <table id="kamusTable">
+        <thead><tr><th>Hokkien</th><th>Mandarin</th><th>Indonesia</th><th>Dengarkan</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  💚 Dibuat oleh <strong>Wang Weize</strong> untuk <strong>Jane Beatrix</strong> • <span id="year"></span>
+</footer>
+
+<script>
+  // ====== Data Frasa (Hokkien–Mandarin–Indonesia) ======
+  const dataFrasa = [
+    { hok: 'Lí hó bô?', zh: '你好吗？ (Nǐ hǎo ma?)', id: 'Apa kabar?' },
+    { hok: 'Góa siūnn lí', zh: '我想你 (Wǒ xiǎng nǐ)', id: 'Aku rindu kamu' },
+    { hok: 'BE CHONG SIA', zh: '要做什么 (Yào zuò shénme)', id: 'Mau ngapain' },
+    { hok: 'BE KHI TO UI', zh: '要去哪里 (Yào qù nǎlǐ)', id: 'Mau ke mana' },
+    { hok: 'U KIAY BO', zh: '喜欢吗？ (Xǐhuān ma?)', id: 'Suka tidak' },
+    { hok: 'BE BO', zh: '要不要 (Yào bù yào)', id: 'Mau tidak' },
+    { hok: 'U THIA BO', zh: '痛不痛 (Tòng bù tòng)', id: 'Sakit tidak' },
+    { hok: 'U THIA TIO BO', zh: '听得到吗？ (Tīng dé dào ma?)', id: 'Kedengaran nggak' },
+    { hok: 'THIAU BO', zh: '懂不懂 (Dǒng bù dǒng)', id: 'Paham tidak' },
+    { hok: 'CIAK PA BUE', zh: '吃饱没 (Chī bǎo méi)', id: 'Sudah makan belum' },
+    { hok: 'SIU BE CIA SIAMI', zh: '想吃什么 (Xiǎng chī shénme)', id: 'Pengen makan apa' },
+    { hok: 'BE SUE SINGKHU ABUE', zh: '要洗澡没 (Yào xǐzǎo méi)', id: 'Mau mandi belum' },
+    { hok: 'CIAK YIO-A ABUE', zh: '衣服脏了没 (Yīfú zāng le méi)', id: 'Bajumu kotor atau belum' },
+    { hok: 'SIU BE KHUN BO', zh: '要睡不 (Yào shuì bù)', id: 'Mau tidur tidak' },
+    { hok: 'DI E SA KHENG TI TO', zh: '你家在哪里 (Nǐ jiā zài nǎlǐ)', id: 'Rumahmu di mana' },
+    { hok: 'ANE HO BO', zh: '这样可以吗 (Zhèyàng kěyǐ ma)', id: 'Begini oke nggak' },
+    { hok: 'U HO CIAK BO', zh: '好吃吗 (Hǎo chī ma)', id: 'Enak tidak' },
+  ];
+
+  const dataKamus = [
+    { hok:'Góa', zh:'我 (Wǒ)', id:'Saya' },
+    { hok:'Lí', zh:'你 (Nǐ)', id:'Kamu' },
+    { hok:'Khì', zh:'去 (Qù)', id:'Pergi' },
+    { hok:'Lâi', zh:'来 (Lái)', id:'Datang' },
+    { hok:'Bô', zh:'没有 (Méiyǒu)', id:'Tidak ada' },
+  ];
+
+  // ====== Speech / TTS ======
+  const supportsSpeech = 'speechSynthesis' in window;
+  let ttsOn = false;
+  let zhVoice = null, idVoice = null;
+
+  function chooseVoices() {
+    const voices = window.speechSynthesis.getVoices();
+    // cari Mandarin China
+    zhVoice = voices.find(v => /zh[-_]CN/i.test(v.lang)) || voices.find(v => /zh/i.test(v.lang)) || null;
+    // cari Indonesia
+    idVoice = voices.find(v => /id[-_]ID/i.test(v.lang)) || voices.find(v => /indones/i.test(v.name)) || null;
+
+    // tampilkan nama suara yang dipakai
+    const info = document.getElementById('voiceInfo');
+    const zn = zhVoice ? zhVoice.name + ' (' + zhVoice.lang + ')' : 'Tidak ditemukan';
+    const inN = idVoice ? idVoice.name + ' (' + idVoice.lang + ')' : 'Tidak ditemukan';
+    info.innerHTML = `<span>Suara Mandarin: <b>${zn}</b></span> • <span>Suara Indonesia: <b>${inN}</b></span>`;
+  }
+
+  if (supportsSpeech) {
+    window.speechSynthesis.onvoiceschanged = chooseVoices;
+    // panggil sekali juga (beberapa device tidak trigger event)
+    setTimeout(chooseVoices, 400);
+  } else {
+    document.getElementById('voiceInfo').innerHTML = '<span>Perangkat tidak mendukung suara.</span>';
+  }
+
+  const speak = (text, which='id')=>{
+    if(!ttsOn || !supportsSpeech) return;
+    const u = new SpeechSynthesisUtterance(text);
+    if (which==='zh' && zhVoice) { u.voice = zhVoice; u.lang = zhVoice.lang; }
+    else if (which==='id' && idVoice) { u.voice = idVoice; u.lang = idVoice.lang; }
+    else { u.lang = which==='zh' ? 'zh-CN' : 'id-ID'; }
+    u.rate = 0.95; u.pitch = 1.0;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+
+  // ====== Helpers ======
+  const byId = id => document.getElementById(id);
+  function addPlayButtons(cell, items){
+    const wrap = document.createElement('div'); wrap.style.display='flex'; wrap.style.flexWrap='wrap'; wrap.style.gap='8px';
+    items.forEach(it=>{
+      const b = document.createElement('button');
+      b.className='play'; b.textContent=`🔊 ${it.label}`;
+      b.addEventListener('click', ()=> speak(it.text, it.which));
+      wrap.appendChild(b);
+    });
+    cell.appendChild(wrap);
+  }
+
+  // ====== Frasa Table ======
+  function fillTableFrasa(){
+    const tb = document.querySelector('#frasaTable tbody');
+    tb.innerHTML='';
+    dataFrasa.forEach(r=>{
+      const tr = document.createElement('tr');
+      const c1 = document.createElement('td'); c1.textContent=r.hok;
+      const c2 = document.createElement('td'); c2.textContent=r.zh;
+      const c3 = document.createElement('td'); c3.textContent=r.id;
+      const c4 = document.createElement('td');
+      addPlayButtons(c4, [
+        {label:'Mandarin', text:(r.zh||'').replace(/\(.*?\)/g,''), which:'zh'},
+        {label:'Indonesia', text:r.id, which:'id'},
+      ]);
+      [c1,c2,c3,c4].forEach(c=>tr.appendChild(c));
+      tb.appendChild(tr);
+    });
+  }
+
+  // ====== Kamus Table ======
+  function fillTableKamus(rows){
+    const tb = document.querySelector('#kamusTable tbody');
+    tb.innerHTML='';
+    rows.forEach(r=>{
+      const tr = document.createElement('tr');
+      const c1 = document.createElement('td'); c1.textContent=r.hok;
+      const c2 = document.createElement('td'); c2.textContent=r.zh;
+      const c3 = document.createElement('td'); c3.textContent=r.id;
+      const c4 = document.createElement('td');
+      addPlayButtons(c4, [
+        {label:'Mandarin', text:(r.zh||'').replace(/\(.*?\)/g,''), which:'zh'},
+        {label:'Indonesia', text:r.id, which:'id'},
+      ]);
+      [c1,c2,c3,c4].forEach(c=>tr.appendChild(c));
+      tb.appendChild(tr);
+    });
+  }
+
+  // ====== Flashcard ======
+  let flashIdx=-1, showBack=false;
+  const pool = dataFrasa.map(x=>({front:x.hok, back:`${x.id} — ${x.zh}`}));
+  function shuffle(){ flashIdx = Math.floor(Math.random()*pool.length); showBack=false; draw(); }
+  function draw(){ const d=pool[flashIdx]; if(!d) return; byId('flashcard').textContent= showBack? d.back : d.front; if(showBack) speak(d.back,'id'); }
+  byId('btnShuffle').onclick=shuffle; byId('btnReveal').onclick=()=>{showBack=true;draw();};
+
+  // ====== Search & Toggle ======
+  byId('search').oninput=(e)=>{
+    const f = e.target.value.toLowerCase();
+    const rows = (!f? dataKamus : dataKamus.filter(x =>
+      x.hok.toLowerCase().includes(f) || x.id.toLowerCase().includes(f) || x.zh.toLowerCase().includes(f)
+    ));
+    fillTableKamus(rows);
+  };
+
+  const ttsToggle = byId('ttsToggle');
+  ttsToggle.addEventListener('change', ()=>{ ttsOn = ttsToggle.checked && supportsSpeech; if(ttsOn) speak('Mode suara aktif untuk Jane Beatrix','id'); });
+
+  byId('year').textContent = new Date().getFullYear();
+
+  // render awal
+  fillTableFrasa();
+  fillTableKamus(dataKamus);
+</script>
+</body>
+</html>
